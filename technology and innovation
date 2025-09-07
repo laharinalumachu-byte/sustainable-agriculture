@@ -1,0 +1,68 @@
+import random
+import time
+
+# Simulated sensor data (Smart Farming)
+def read_sensors():
+    return {
+        "soil_moisture": random.uniform(10, 60),  # in %
+        "temperature": random.uniform(15, 40),    # in °C
+        "sunlight": random.uniform(200, 1000),    # in W/m^2
+        "solar_power": random.uniform(0, 100)     # in %
+    }
+
+# AI-Powered Crop Monitoring (Dummy AI model)
+def detect_crop_health(temperature, moisture):
+    if temperature > 35 or moisture < 20:
+        return "Unhealthy"
+    return "Healthy"
+
+# Drone-Assisted Precision Agriculture (Simulation)
+def drone_inspection(health_status):
+    if health_status == "Unhealthy":
+        print("🚁 Drone dispatched for aerial crop inspection.")
+    else:
+        print("✅ No drone needed. Crops are healthy.")
+
+# Solar-Powered Irrigation System
+def control_irrigation(moisture, solar_power):
+    if moisture < 30 and solar_power > 20:
+        print("💧 Irrigation system activated using solar power.")
+    elif moisture < 30 and solar_power <= 20:
+        print("⚠️ Moisture low but not enough solar power. Irrigation postponed.")
+    else:
+        print("✅ Soil moisture is adequate. No irrigation needed.")
+
+# Mobile App for Sustainable Pest Control (Simulation)
+def pest_alert_system():
+    pests_detected = random.choice([True, False])
+    if pests_detected:
+        print("📱 Alert: Pests detected! Check organic pest control tips on the app.")
+    else:
+        print("🪲 No pests detected.")
+
+# Main Smart Farm Monitoring System
+def smart_farm_monitor():
+    print("=== Smart Farm Monitoring Started ===\n")
+    sensors = read_sensors()
+    print(f"🌡️  Temperature: {sensors['temperature']:.2f} °C")
+    print(f"💧 Soil Moisture: {sensors['soil_moisture']:.2f} %")
+    print(f"☀️  Sunlight Intensity: {sensors['sunlight']:.2f} W/m²")
+    print(f"🔋 Solar Power Available: {sensors['solar_power']:.2f} %\n")
+
+    # AI-Powered Crop Monitoring
+    health = detect_crop_health(sensors['temperature'], sensors['soil_moisture'])
+    print(f"🧠 Crop Health Status: {health}")
+
+    # Drone Dispatch
+    drone_inspection(health)
+
+    # Irrigation Control
+    control_irrigation(sensors['soil_moisture'], sensors['solar_power'])
+
+    # Pest Detection
+    pest_alert_system()
+
+    print("\n=== Monitoring Cycle Complete ===")
+
+# Run the simulation
+smart_farm_monitor()
